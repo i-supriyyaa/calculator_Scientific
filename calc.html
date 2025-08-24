@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+    
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scientific Calculator</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel = "stylesheet" href = "style.css">
+</head>
+<body>
+    <div class="calculator">
+        <div class="header">
+            <h2><i class="fa-solid fa-calculator"></i> Scientific Calculator</h2>
+            
+            <!-- Toggle Switch for Changing Theme-->
+            <div class="toggle-btn">
+                <input type="checkbox" id="checkbox">
+                <label for="checkbox" class="toggle-label">
+                    <span class="toggle-ball">☀️</span>
+                </label>
+            </div>
+        </div> 
+
+        <input type="text" id="display">
+
+        <div class="all-buttons">
+
+            <button class="basic-operator" onclick="addKey('(');">(</button>
+            <button class="basic-operator" onclick="addKey(')');">)</button>
+            <button class="function-btn" onclick="addKey('π');">π</button>
+            <button class="function-btn" onclick="addKey('e');">e</button>
+            <button class="function-btn" onclick="addKey('^');">^</button>
+            <button class="control-btn" onclick="allClear();">AC</button>
+            <button class="control-btn" onclick="del();">⌫</button>
+
+            <button class="function-btn" onclick="addKey('sin(');">sin</button>
+            <button class="function-btn" onclick="addKey('cos(');">cos</button>
+            <button class="function-btn" onclick="addKey('tan(');">tan</button>
+            <button class="input-btn" onclick="addKey('√(');">√</button>
+            <button class="input-btn" onclick="addKey('²');">x²</button>
+            <button class="input-btn" onclick="addKey('³');">x³</button>
+            <button class="basic-operator" onclick="addKey('÷');">÷</button>
+
+            <button class="function-btn" onclick="addKey('sinh(');">sinh</button>
+            <button class="function-btn" onclick="addKey('cosh(');">cosh</button>
+            <button class="function-btn" onclick="addKey('tanh(');">tanh</button>
+            <button class="input-btn" onclick="addKey('ln(');">ln</button>
+            <button class="input-btn" onclick="addKey('log(');">log</button>
+            <button class="input-btn" onclick="addKey('!');">n!</button>
+            <button class="basic-operator" onclick="addKey('×');">×</button>
+
+            <button class="input-btn" onclick="addKey('abs(');">abs</button>
+            <button class="input-btn" onclick="addKey('floor(');">floor</button>
+            <button class="input-btn" onclick="addKey('ceil(');">ceil</button>
+            <button class="input-btn" onclick="addKey('10^(');">10ˣ</button>
+            <button class="input-btn" onclick="addKey('2^(')">2ˣ</button> 
+            <button class="input-btn" onclick="insertModulus();">|x|</button>
+            <button class="basic-operator" onclick="addKey('-');">-</button>                
+
+            <button class="input-btn" onclick="addKey('C');">nCr</button>
+            <button class="input-btn" onclick="addKey('P');">nPr</button>
+            <button class="input-btn" onclick="addKey('7');">7</button>
+            <button class="input-btn" onclick="addKey('8');">8</button>
+            <button class="input-btn" onclick="addKey('9');">9</button>
+            <button class="input-btn" onclick="addKey('^')">yˣ</button>
+            <button class="basic-operator" onclick="addKey('+');">+</button>
+            
+            <button class="function-btn" id="deg-btn">DEG</button>
+            <button class="input-btn" onclick="addKey('4');">4</button>
+            <button class="input-btn" onclick="addKey('5');">5</button>
+            <button class="input-btn" onclick="addKey('6');">6</button>
+            <button class="input-btn" onclick="addKey('0');">0</button>
+            <button class="input-btn" onclick="addKey('.');">.</button>
+            
+            <button class="function-btn wide-btn" onclick="openPopup();">Constants</button>
+
+            <!-- Constants Popup -->
+            <div id="overlay"></div>
+            <div class="const-table">
+                <div class="head">
+                    <h3><i class="fa-regular fa-hand-point-right"></i> Important &amp; Commonly Used Constants</h3>
+                    <button id="cross-btn" onclick="closePopup();"><i class="fa-regular fa-circle-xmark"></i></button><br>
+                </div>
+                <div class="main-table">
+                    <table>
+                        <thead>
+                            <tr>
+                            <th scope="col">Constant Name</th>
+                            <th scope="col">Symbol</th>
+                            <th scope="col">Value</th>
+                            <th scope="col">Unit</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Proton mass</td>
+                                <td>m<sub>p</sub></td>
+                                <td>1.67262158 &times; 10<sup>&minus;27</sup></td>
+                                <td>kg</td>
+                            </tr>
+                            <tr>
+                                <td>Neutron mass</td>
+                                <td>m<sub>n</sub></td>
+                                <td>1.67492716 &times; 10<sup>&minus;27</sup></td>
+                                <td>kg</td>
+                            </tr>
+                            <tr>
+                                <td>Electron mass</td>
+                                <td>m<sub>e</sub></td>
+                                <td>9.10938188 &times; 10<sup>&minus;31</sup></td>
+                                <td>kg</td>
+                            </tr>
+                            <tr>
+                                <td>Avogadro constant</td>
+                                <td>N<sub>A</sub></td>
+                                <td>6.02214199 &times; 10<sup>23</sup></td>
+                                <td>mol<sup>&minus;1</sup></td>
+                            </tr>
+                            <tr>
+                                <td>Boltzmann constant</td>
+                                <td>k</td>
+                                <td>1.3806303 &times; 10<sup>&minus;23</sup></td>
+                                <td>J/K</td>
+                            </tr>
+                            <tr>
+                                <td>Molar gas constant</td>
+                                <td>R</td>
+                                <td>8.314472</td>
+                                <td>J/(mol&middot;K)</td>
+                            </tr>
+                            <tr>
+                                <td>Speed of light in vacuum</td>
+                                <td>c<sub>0</sub></td>
+                                <td>299792458</td>
+                                <td>m/s</td>
+                            </tr>
+                            <tr>
+                                <td>Planck constant</td>
+                                <td>h</td>
+                                <td>6.62606876 &times; 10<sup>&minus;34</sup></td>
+                                <td>J&middot;s</td>
+                            </tr>
+                            <tr>
+                                <td>Reduced Planck constant</td>
+                                <td>&hbar;</td>
+                                <td>1.054571596 &times; 10<sup>&minus;34</sup></td>
+                                <td>J&middot;s</td>
+                            </tr>
+                            <tr>
+                                <td>Elementary charge</td>
+                                <td>e</td>
+                                <td>1.602176462 &times; 10<sup>&minus;19</sup></td>
+                                <td>C</td>
+                            </tr>
+                            <tr>
+                                <td>Faraday constant</td>
+                                <td>F</td>
+                                <td>96485.3415</td>
+                                <td>C/mol</td>
+                            </tr>
+                            <tr>
+                                <td>Stefan&ndash;Boltzmann constant</td>
+                                <td>&sigma;</td>
+                                <td>5.670400 &times; 10<sup>&minus;8</sup></td>
+                                <td>W/m<sup>2</sup>&middot;K<sup>4</sup></td>
+                            </tr>
+                            <tr>
+                                <td>Electric constant (permittivity of free space)</td>
+                                <td>&epsilon;<sub>0</sub></td>
+                                <td>8.854187817 &times; 10<sup>&minus;12</sup></td>
+                            <td>F/m</td>
+                            </tr>
+                            <tr>
+                                <td>Magnetic constant (permeability of free space)</td>
+                                <td>&mu;<sub>0</sub></td>
+                                <td>4&pi; &times; 10<sup>&minus;7</sup> &asymp; 1.2566370614 &times; 10<sup>&minus;6</sup></td>
+                                <td>N/A<sup>2</sup></td>
+                            </tr>
+                            <tr>
+                                <td>Standard acceleration of gravity</td>
+                                <td>g</td>
+                                <td>9.80665</td>
+                                <td>m/s<sup>2</sup></td>
+                            </tr>
+                            <tr>
+                                <td>Newtonian constant of gravitation</td>
+                                <td>G</td>
+                                <td>6.673 &times; 10<sup>&minus;11</sup></td>
+                                <td>m<sup>3</sup>/kg&middot;s<sup>2</sup></td>
+                            </tr>
+                            <tr>
+                                <td>Standard atmosphere</td>
+                                <td>atm</td>
+                                <td>101325</td>
+                                <td>Pa</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+
+            <button class="input-btn" onclick="addKey('1');">1</button>
+            <button class="input-btn" onclick="addKey('2');">2</button>
+            <button class="input-btn" onclick="addKey('3');">3</button>
+            <button class="basic-operator" onclick="calculate()">=</button>
+            <button class="function-btn"><i class="fa-solid fa-microphone"></i></button>
+
+            <button class="control-btn wide-btn" id="view-history-btn">VIEW History</button>
+
+            <!-- View History Popup -->
+            <div class="history-popup">
+                <div class="head">
+                    <h3><i class="fa-solid fa-clock-rotate-left"></i> Calculation History</h3>
+                    <button class="close-btn" id="cross-btn" onclick="closeHistory();"><i class="fa-regular fa-circle-xmark"></i></button>
+                </div>
+                <div class="history-show">
+                    <ul id="history-list"></ul>
+                </div>
+            </div>
+
+
+            <button class="control-btn wide-btn" id="clear-history-btn">CLR History</button>
+
+            <!-- Clear History Confirmation Popup -->
+            <div class="clear-history-popup">
+                <div class="head">
+                    <h3><i class="fa-solid fa-trash"></i> Clear History</h3>
+                    <button class="close-btn" id="cross-btn" onclick="closeClearHistory();"><i class="fa-regular fa-circle-xmark"></i></button>
+                </div>
+                <div class="history-erase">
+                    <p>Are you sure you want to clear all history?</p>
+                    <button class="yes-no-btn" onclick="confirmClearHistory()">Yes</button>
+                    <button class="yes-no-btn" onclick="closeClearHistory()">No</button>
+                </div>
+            </div>
+
+            <button class="unit-converter" id="unit-convert">Unit Converter</button>
+
+            <!-- Unit Conversion Popup -->
+            <div class="unit-popup animate" id="unit-popup">
+            <div class="head">
+                <h3><i class="fa fa-scale-balanced"></i> Unit Converter</h3>
+                <button id="unit-cross-btn"><i class="fa-regular fa-circle-xmark"></i></button>
+            </div>
+                <div class="unit-content">
+                    <label for="conversion-type">Choose Type:</label>
+                    <select id="conversion-type">
+                    <option value="length">Length</option>
+                    <option value="mass">Mass</option>
+                    <option value="volume">Volume</option>
+                    <option value="velocity">Velocity</option>
+                    <option value="pressure">Pressure</option>
+                    <option value="energy">Energy</option>
+                    <option value="power">Power</option>
+                    <option value="temperature">Temperature</option>
+                    </select>
+
+                    <div class="unit-inputs">
+                    <input type="number" id="unit-input" placeholder="Enter value">
+                    <select id="from-unit"></select>
+                    <span>=</span>
+                    <input type="text" id="unit-output" readonly>
+                    <select id="to-unit"></select>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
