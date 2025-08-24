@@ -65,3 +65,4 @@ Voice input is available through `webkitSpeechRecognition` where supported. The 
 Suggestions, bug reports and improvements are welcome.
 
 ## 🎥 Demo Video
+[Watch the Demo](https://github.com/user-attachments/assets/43a934b5-3618-4c88-bc47-24a832ca2b19)
