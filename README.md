@@ -50,19 +50,10 @@ Open via the **Unit Converter** button. Supports length, mass, volume, velocity,
 
 ## 🎙 Voice Input
 
-Voice input is available through `webkitSpeechRecognition` where supported. The app maps common spoken words ("sine", "pi", "plus", etc.) to calculator tokens.
+Voice input is available through `webkitSpeechRecognition` where supported.
 
 ---
 
-## ⚠️ Caution
-
-* Speech recognition depends on browser support (Chrome/Edge on desktop/mobile typically).
-
----
-
-## 🤝 Contributing
-
-Suggestions, bug reports and improvements are welcome.
 
 ## 🎥 Demo Video
 [Watch the Demo](https://github.com/user-attachments/assets/43a934b5-3618-4c88-bc47-24a832ca2b19)
